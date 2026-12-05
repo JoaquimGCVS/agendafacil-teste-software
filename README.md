@@ -93,14 +93,85 @@ mvn test "-Dtest=com.agendafacil.integration.**" # só os de integração HTTP
 | Fault Injection | `api/src/test/java/com/agendafacil/faultinjection` | Pendente |
 | Desempenho (k6) | `performance/` | Pendente |
 
-### Notas para os desafios
+## Desafio 1: BDD (Cucumber)
 
-- **BDD:** as dependências do Cucumber e do RestAssured ainda precisam ser adicionadas ao `api/pom.xml`.
-- **Fault Injection:** pontos naturais de injeção são `AppointmentRepository.save` (criação e cancelamento),
-  `ConflictChecker.isTaken` e `ConflictChecker.occupiedWithin` (disponibilidade). Há um exemplo com
-  `@MockitoSpyBean` em `ErrorHandlingApiTest`.
-- **Desempenho:** para repetir os experimentos nas mesmas condições, recrie o banco com
-  `docker compose down -v` e carregue a mesma massa de dados antes de cada execução.
+> **Pendente.** Ainda não há cenários no repositório. O que segue é a convenção proposta, a validar
+> quando os testes forem entregues.
+
+Antes de rodar, o `api/pom.xml` precisa receber as dependências de teste `cucumber-java`,
+`cucumber-spring`, `cucumber-junit-platform-engine`, `junit-platform-suite` e `rest-assured`.
+
+| Item | Convenção |
+|---|---|
+| Cenários (`.feature`) | `api/src/test/resources/features` |
+| Steps e classe executora | `api/src/test/java/com/agendafacil/bdd`, com nome da executora terminado em `Test` |
+| Relatório HTML | plugin `html:target/cucumber-report.html` |
+| Evidências | copiar o relatório e os prints para `docs/evidencias/bdd` |
+
+```bash
+cd api
+mvn test "-Dtest=com.agendafacil.bdd.**"
+```
+
+## Desafio 2: Fault Injection
+
+> **Pendente.** Ainda não há testes no repositório. O comando abaixo só funciona depois que houver
+> pelo menos um teste no pacote; antes disso o Maven falha por não encontrar testes.
+
+```bash
+cd api
+mvn test "-Dtest=com.agendafacil.faultinjection.**"
+```
+
+Os testes vão em `api/src/test/java/com/agendafacil/faultinjection`, com nomes de classe terminados em
+`Test`, e já usam H2 automaticamente. Não é preciso adicionar dependências: basta substituir um bean com
+`@MockitoSpyBean` (há um exemplo em `integration/ErrorHandlingApiTest`).
+
+| Cenário | Ponto de injeção | Esperado |
+|---|---|---|
+| Criar agendamento (RF02) | `AppointmentRepository.save` | 503 `SERVICE_UNAVAILABLE` e nenhum registro salvo |
+| Cancelar agendamento (RF04) | `AppointmentRepository.save` | 503 e agendamento continua `CONFIRMED` |
+| Disponibilidade (RF05) | `ConflictChecker.occupiedWithin` | 503 para `DataAccessException`, sem detalhes internos |
+
+O status depende da exceção injetada: `DataAccessException` e `TransactionException` geram 503; qualquer
+outra gera 500 `INTERNAL_ERROR`. As evidências vão em `docs/evidencias/fault-injection`.
+
+## Desafio 3: Desempenho (k6)
+
+> **Pendente.** Ainda não há script no repositório. O comando abaixo supõe o arquivo
+> `performance/scripts/availability.js`, lendo as variáveis `BASE_URL`, `VUS` e `DURATION`.
+
+O k6 roda em Docker, sem instalação. Na raiz do repositório, com um banco recém-criado:
+
+```bash
+docker compose down -v
+docker compose up -d --build
+# aguarde http://localhost:8080/services responder
+
+# Experimento A: 10 usuários por 1 minuto
+docker run --rm --add-host=host.docker.internal:host-gateway -v "${PWD}/performance:/perf" -w /perf grafana/k6 run -e BASE_URL=http://host.docker.internal:8080 -e VUS=10 -e DURATION=1m --summary-export=results/experimento-a.json scripts/availability.js
+```
+
+Para o experimento B, repita todos os passos com `VUS=30` e `results/experimento-b.json`. No Git Bash,
+prefixe o `docker run` com `MSYS_NO_PATHCONV=1`.
+
+O script deve ler as variáveis assim:
+
+```js
+export const options = { vus: Number(__ENV.VUS || 10), duration: __ENV.DURATION || '1m' };
+// URL base: __ENV.BASE_URL
+```
+
+| Métrica exigida | No resumo do k6 |
+|---|---|
+| Tempo médio de resposta | `http_req_duration` → `avg` |
+| Percentil 95 | `http_req_duration` → `p(95)` |
+| Requisições por segundo | `http_reqs` (valor por segundo) |
+| Taxa de erros | `http_req_failed` |
+
+Use a mesma máquina e a mesma massa de dados nos dois experimentos. Os `.json` de `performance/results`
+são ignorados pelo Git; para versionar um resultado, use `git add -f`. Prints e logs vão em
+`docs/evidencias/desempenho`.
 
 ## Estrutura
 
