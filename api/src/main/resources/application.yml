@@ -1,0 +1,24 @@
+server:
+  port: ${SERVER_PORT:8080}
+
+spring:
+  application:
+    name: agendafacil-api
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5433/agendafacil}
+    username: ${DB_USER:agendafacil}
+    password: ${DB_PASSWORD:agendafacil}
+    hikari:
+      # Com o banco fora do ar, responder 503 em segundos em vez dos 30 s padrão
+      connection-timeout: ${DB_CONNECTION_TIMEOUT_MS:5000}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  jackson:
+    deserialization:
+      accept-float-as-int: false
+
+app:
+  # Fuso usado para decidir o que é "passado" (RN03) e quais horários de hoje ainda estão livres
+  timezone: ${APP_TIMEZONE:America/Sao_Paulo}

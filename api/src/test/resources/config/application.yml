@@ -1,0 +1,6 @@
+# Carregado por cima do application.yml principal em todos os testes: H2 em memória.
+spring:
+  datasource:
+    url: jdbc:h2:mem:agendafacil;MODE=PostgreSQL;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ""
