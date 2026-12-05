@@ -1,0 +1,21 @@
+# Maven / Java
+api/target/
+*.class
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+
+# Local environment
+.env
+.env.*
+!.env.example
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Performance run artifacts are committed selectively under results/
+performance/results/*.json
+performance/results/*.log
