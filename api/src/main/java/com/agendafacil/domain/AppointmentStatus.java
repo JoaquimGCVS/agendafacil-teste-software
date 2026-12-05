@@ -1,0 +1,6 @@
+package com.agendafacil.domain;
+
+public enum AppointmentStatus {
+    CONFIRMED,
+    CANCELLED
+}
