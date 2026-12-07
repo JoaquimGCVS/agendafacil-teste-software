@@ -1,0 +1,195 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------------< com.agendafacil:agendafacil-api >-------------------
+[INFO] Building AgendaFacil API 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- dependency:3.8.1:properties (default) @ agendafacil-api ---
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ agendafacil-api ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 2 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ agendafacil-api ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ agendafacil-api ---
+[INFO] Copying 3 resources from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ agendafacil-api ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ agendafacil-api ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.agendafacil.bdd.CucumberBddTest
+13:44:09.867 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.agendafacil.AgendaFacilApplication for test class com.agendafacil.bdd.CucumberSpringConfiguration
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.16)
+
+2026-12-07T13:44:10.349-03:00  INFO 18896 --- [agendafacil-api] [           main] c.a.bdd.CucumberSpringConfiguration      : Starting CucumberSpringConfiguration using Java 22.0.2 with PID 18896 (started by Arthur in C:\Users\Arthur\Faculdade\TesteTrabalhoFinal\agendafacil-teste-software\api)
+2026-12-07T13:44:10.350-03:00  INFO 18896 --- [agendafacil-api] [           main] c.a.bdd.CucumberSpringConfiguration      : No active profile set, falling back to 1 default profile: "default"
+2026-12-07T13:44:11.262-03:00  INFO 18896 --- [agendafacil-api] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-07T13:44:11.327-03:00  INFO 18896 --- [agendafacil-api] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 55 ms. Found 2 JPA repository interfaces.
+2026-12-07T13:44:11.916-03:00  INFO 18896 --- [agendafacil-api] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 0 (http)
+2026-12-07T13:44:11.934-03:00  INFO 18896 --- [agendafacil-api] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-07T13:44:11.934-03:00  INFO 18896 --- [agendafacil-api] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.55]
+2026-12-07T13:44:12.003-03:00  INFO 18896 --- [agendafacil-api] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-12-07T13:44:12.004-03:00  INFO 18896 --- [agendafacil-api] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1485 ms
+2026-12-07T13:44:12.305-03:00  INFO 18896 --- [agendafacil-api] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-07T13:44:12.488-03:00  INFO 18896 --- [agendafacil-api] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:agendafacil user=SA
+2026-12-07T13:44:12.490-03:00  INFO 18896 --- [agendafacil-api] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-07T13:44:12.540-03:00  INFO 18896 --- [agendafacil-api] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:h2:mem:agendafacil (H2 2.3)
+2026-12-07T13:44:12.576-03:00  INFO 18896 --- [agendafacil-api] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "PUBLIC"."flyway_schema_history" does not exist yet
+2026-12-07T13:44:12.579-03:00  INFO 18896 --- [agendafacil-api] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 2 migrations (execution time 00:00.017s)
+2026-12-07T13:44:12.589-03:00  INFO 18896 --- [agendafacil-api] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "PUBLIC"."flyway_schema_history" ...
+2026-12-07T13:44:12.623-03:00  INFO 18896 --- [agendafacil-api] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "PUBLIC": << Empty Schema >>
+2026-12-07T13:44:12.630-03:00  INFO 18896 --- [agendafacil-api] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "1 - schema"
+2026-12-07T13:44:12.652-03:00  INFO 18896 --- [agendafacil-api] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "2 - seed services"
+2026-12-07T13:44:12.661-03:00  INFO 18896 --- [agendafacil-api] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 2 migrations to schema "PUBLIC", now at version v2 (execution time 00:00.010s)
+2026-12-07T13:44:12.755-03:00  INFO 18896 --- [agendafacil-api] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-07T13:44:12.819-03:00  INFO 18896 --- [agendafacil-api] [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.6.53.Final
+2026-12-07T13:44:12.873-03:00  INFO 18896 --- [agendafacil-api] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-12-07T13:44:13.201-03:00  INFO 18896 --- [agendafacil-api] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-07T13:44:13.276-03:00  INFO 18896 --- [agendafacil-api] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 2.3.232
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-07T13:44:14.000-03:00  INFO 18896 --- [agendafacil-api] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-07T13:44:14.018-03:00  INFO 18896 --- [agendafacil-api] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-07T13:44:14.373-03:00  INFO 18896 --- [agendafacil-api] [           main] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-07T13:44:15.669-03:00  INFO 18896 --- [agendafacil-api] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 51986 (http) with context path '/'
+2026-12-07T13:44:15.676-03:00  INFO 18896 --- [agendafacil-api] [           main] c.a.bdd.CucumberSpringConfiguration      : Started CucumberSpringConfiguration in 5.688 seconds (process running for 7.204)
+2026-12-07T13:44:15.680-03:00  WARN 18896 --- [agendafacil-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-12-07T13:44:15.680-03:00  WARN 18896 --- [agendafacil-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+
+@agendamento @sucesso @RN07
+Cenário: Agendamento realizado com sucesso                                                                         # features/agendamento.feature:12
+  Dado que agora é "2026-12-10T10:00:00"                                                                           # com.agendafacil.bdd.AgendamentoSteps.queAgoraE(java.lang.String)
+2026-12-07T13:44:16.562-03:00  INFO 18896 --- [agendafacil-api] [o-auto-1-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-07T13:44:16.562-03:00  INFO 18896 --- [agendafacil-api] [o-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-07T13:44:16.563-03:00  INFO 18896 --- [agendafacil-api] [o-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+  Dado que existe o serviço "Corte + Barba" cadastrado                                                             # com.agendafacil.bdd.AgendamentoSteps.queExisteOServico(java.lang.String)
+  E que o horário "14:00" do dia "2026-12-11" está disponível para "Corte + Barba"                                 # com.agendafacil.bdd.AgendamentoSteps.queOHorarioEstaDisponivel(java.lang.String,java.lang.String,java.lang.String)
+  Quando o cliente "Maria Silva" com contato "maria@email.com" solicita "Corte + Barba" para "2026-12-11T14:00:00" # com.agendafacil.bdd.AgendamentoSteps.oClienteSolicita(java.lang.String,java.lang.String,java.lang.String,java.lang.String)
+  Então o sistema deve confirmar o agendamento                                                                     # com.agendafacil.bdd.AgendamentoSteps.oSistemaDeveConfirmar()
+  E o agendamento deve terminar em "2026-12-11T15:00:00"                                                           # com.agendafacil.bdd.AgendamentoSteps.oAgendamentoDeveTerminarEm(java.lang.String)
+  E o horário "14:00" do dia "2026-12-11" não deve mais estar disponível para "Corte de cabelo"                    # com.agendafacil.bdd.AgendamentoSteps.oHorarioNaoDeveEstarDisponivel(java.lang.String,java.lang.String,java.lang.String)
+2026-12-07T13:44:17.639-03:00  INFO 18896 --- [agendafacil-api] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.agendafacil.AgendaFacilApplication for test class com.agendafacil.bdd.CucumberSpringConfiguration
+
+@agendamento @regra-de-negocio @RN04
+Cenário: Impedir agendamento em horário ocupado, considerando a duração do serviço                                 # features/agendamento.feature:21
+  Dado que agora é "2026-12-10T10:00:00"                                                                           # com.agendafacil.bdd.AgendamentoSteps.queAgoraE(java.lang.String)
+  Dado que existe um agendamento ativo de "Corte + Barba" para "2026-12-11T14:00:00"                               # com.agendafacil.bdd.AgendamentoSteps.queExisteUmAgendamentoAtivo(java.lang.String,java.lang.String)
+  Quando o cliente "João Souza" com contato "joao@email.com" solicita "Corte de cabelo" para "2026-12-11T14:30:00" # com.agendafacil.bdd.AgendamentoSteps.oClienteSolicita(java.lang.String,java.lang.String,java.lang.String,java.lang.String)
+  Então o sistema deve rejeitar a solicitação com status 409 e código "TIME_CONFLICT"                              # com.agendafacil.bdd.AgendamentoSteps.oSistemaDeveRejeitar(int,java.lang.String)
+  E deve informar a mensagem "Horário indisponível"                                                                # com.agendafacil.bdd.AgendamentoSteps.deveInformarAMensagem(java.lang.String)
+  E deve existir apenas 1 agendamento cadastrado                                                                   # com.agendafacil.bdd.AgendamentoSteps.deveExistirApenas(int)
+2026-12-07T13:44:17.804-03:00  INFO 18896 --- [agendafacil-api] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.agendafacil.AgendaFacilApplication for test class com.agendafacil.bdd.CucumberSpringConfiguration
+
+@agendamento @regra-de-negocio @RN04
+Cenário: Agendamentos encostados não são considerados conflitantes                                       # features/agendamento.feature:29
+  Dado que agora é "2026-12-10T10:00:00"                                                                 # com.agendafacil.bdd.AgendamentoSteps.queAgoraE(java.lang.String)
+  Dado que existe um agendamento ativo de "Corte + Barba" para "2026-12-11T14:00:00"                     # com.agendafacil.bdd.AgendamentoSteps.queExisteUmAgendamentoAtivo(java.lang.String,java.lang.String)
+  Quando o cliente "João Souza" com contato "joao@email.com" solicita "Barba" para "2026-12-11T15:00:00" # com.agendafacil.bdd.AgendamentoSteps.oClienteSolicita(java.lang.String,java.lang.String,java.lang.String,java.lang.String)
+  Então o sistema deve confirmar o agendamento                                                           # com.agendafacil.bdd.AgendamentoSteps.oSistemaDeveConfirmar()
+  E deve existir apenas 2 agendamentos cadastrados                                                       # com.agendafacil.bdd.AgendamentoSteps.deveExistirApenas(int)
+2026-12-07T13:44:17.920-03:00  INFO 18896 --- [agendafacil-api] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.agendafacil.AgendaFacilApplication for test class com.agendafacil.bdd.CucumberSpringConfiguration
+
+@agendamento @falha @RN02
+Cenário: Rejeitar agendamento de serviço não cadastrado                                                               # features/agendamento.feature:36
+  Dado que agora é "2026-12-10T10:00:00"                                                                              # com.agendafacil.bdd.AgendamentoSteps.queAgoraE(java.lang.String)
+  Quando o cliente "Maria Silva" com contato "maria@email.com" solicita o serviço de id 99 para "2026-12-11T14:00:00" # com.agendafacil.bdd.AgendamentoSteps.oClienteSolicitaServicoPorId(java.lang.String,java.lang.String,long,java.lang.String)
+  Então o sistema deve rejeitar a solicitação com status 404 e código "SERVICE_NOT_FOUND"                             # com.agendafacil.bdd.AgendamentoSteps.oSistemaDeveRejeitar(int,java.lang.String)
+  E deve existir apenas 0 agendamentos cadastrados                                                                    # com.agendafacil.bdd.AgendamentoSteps.deveExistirApenas(int)
+2026-12-07T13:44:17.972-03:00  INFO 18896 --- [agendafacil-api] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.agendafacil.AgendaFacilApplication for test class com.agendafacil.bdd.CucumberSpringConfiguration
+
+@agendamento @falha @RN03
+Cenário: Rejeitar agendamento para data passada                                                                      # features/agendamento.feature:42
+  Dado que agora é "2026-12-10T10:00:00"                                                                             # com.agendafacil.bdd.AgendamentoSteps.queAgoraE(java.lang.String)
+  Quando o cliente "Maria Silva" com contato "maria@email.com" solicita "Corte de cabelo" para "2026-12-09T14:00:00" # com.agendafacil.bdd.AgendamentoSteps.oClienteSolicita(java.lang.String,java.lang.String,java.lang.String,java.lang.String)
+  Então o sistema deve rejeitar a solicitação com status 422 e código "PAST_DATE"                                    # com.agendafacil.bdd.AgendamentoSteps.oSistemaDeveRejeitar(int,java.lang.String)
+  E deve existir apenas 0 agendamentos cadastrados                                                                   # com.agendafacil.bdd.AgendamentoSteps.deveExistirApenas(int)
+2026-12-07T13:44:18.031-03:00  INFO 18896 --- [agendafacil-api] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.agendafacil.AgendaFacilApplication for test class com.agendafacil.bdd.CucumberSpringConfiguration
+
+@agendamento @falha @RN01
+Esquema do Cenário: Rejeitar agendamento sem os dados obrigatórios do cliente                             # features/agendamento.feature:55
+  Dado que agora é "2026-12-10T10:00:00"                                                                  # com.agendafacil.bdd.AgendamentoSteps.queAgoraE(java.lang.String)
+  Quando o cliente "" com contato "maria@email.com" solicita "Corte de cabelo" para "2026-12-11T14:00:00" # com.agendafacil.bdd.AgendamentoSteps.oClienteSolicita(java.lang.String,java.lang.String,java.lang.String,java.lang.String)
+  Então o sistema deve rejeitar a solicitação com status 400 e código "VALIDATION_ERROR"                  # com.agendafacil.bdd.AgendamentoSteps.oSistemaDeveRejeitar(int,java.lang.String)
+  E deve existir apenas 0 agendamentos cadastrados                                                        # com.agendafacil.bdd.AgendamentoSteps.deveExistirApenas(int)
+2026-12-07T13:44:18.100-03:00  INFO 18896 --- [agendafacil-api] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.agendafacil.AgendaFacilApplication for test class com.agendafacil.bdd.CucumberSpringConfiguration
+
+@agendamento @falha @RN01
+Esquema do Cenário: Rejeitar agendamento sem os dados obrigatórios do cliente                         # features/agendamento.feature:56
+  Dado que agora é "2026-12-10T10:00:00"                                                              # com.agendafacil.bdd.AgendamentoSteps.queAgoraE(java.lang.String)
+  Quando o cliente "Maria Silva" com contato "" solicita "Corte de cabelo" para "2026-12-11T14:00:00" # com.agendafacil.bdd.AgendamentoSteps.oClienteSolicita(java.lang.String,java.lang.String,java.lang.String,java.lang.String)
+  Então o sistema deve rejeitar a solicitação com status 400 e código "VALIDATION_ERROR"              # com.agendafacil.bdd.AgendamentoSteps.oSistemaDeveRejeitar(int,java.lang.String)
+  E deve existir apenas 0 agendamentos cadastrados                                                    # com.agendafacil.bdd.AgendamentoSteps.deveExistirApenas(int)
+2026-12-07T13:44:18.158-03:00  INFO 18896 --- [agendafacil-api] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.agendafacil.AgendaFacilApplication for test class com.agendafacil.bdd.CucumberSpringConfiguration
+
+@agendamento @falha @RN01
+Esquema do Cenário: Rejeitar agendamento sem os dados obrigatórios do cliente              # features/agendamento.feature:57
+  Dado que agora é "2026-12-10T10:00:00"                                                   # com.agendafacil.bdd.AgendamentoSteps.queAgoraE(java.lang.String)
+  Quando o cliente "" com contato "" solicita "Corte de cabelo" para "2026-12-11T14:00:00" # com.agendafacil.bdd.AgendamentoSteps.oClienteSolicita(java.lang.String,java.lang.String,java.lang.String,java.lang.String)
+  Então o sistema deve rejeitar a solicitação com status 400 e código "VALIDATION_ERROR"   # com.agendafacil.bdd.AgendamentoSteps.oSistemaDeveRejeitar(int,java.lang.String)
+  E deve existir apenas 0 agendamentos cadastrados                                         # com.agendafacil.bdd.AgendamentoSteps.deveExistirApenas(int)
+2026-12-07T13:44:18.220-03:00  INFO 18896 --- [agendafacil-api] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.agendafacil.AgendaFacilApplication for test class com.agendafacil.bdd.CucumberSpringConfiguration
+
+@cancelamento @sucesso @regra-de-negocio @RN05 @RN06
+Cenário: Cancelar agendamento libera o horário                                                                           # features/cancelamento.feature:12
+  Dado que agora é "2026-12-10T10:00:00"                                                                                 # com.agendafacil.bdd.AgendamentoSteps.queAgoraE(java.lang.String)
+  Dado que existe um agendamento ativo de "Corte de cabelo" para "2026-12-11T14:00:00"                                   # com.agendafacil.bdd.AgendamentoSteps.queExisteUmAgendamentoAtivo(java.lang.String,java.lang.String)
+  Quando o cliente solicita o cancelamento desse agendamento                                                             # com.agendafacil.bdd.AgendamentoSteps.oClienteSolicitaOCancelamento()
+  Então o sistema deve atualizar o status do agendamento para "CANCELLED"                                                # com.agendafacil.bdd.AgendamentoSteps.oSistemaDeveAtualizarOStatus(java.lang.String)
+  E o horário "14:00" do dia "2026-12-11" deve estar disponível para "Corte de cabelo"                                   # com.agendafacil.bdd.AgendamentoSteps.oHorarioDeveEstarDisponivel(java.lang.String,java.lang.String,java.lang.String)
+  E um novo cliente "Ana Lima" com contato "ana@email.com" consegue agendar "Corte de cabelo" para "2026-12-11T14:00:00" # com.agendafacil.bdd.AgendamentoSteps.umNovoClienteConsegueAgendar(java.lang.String,java.lang.String,java.lang.String,java.lang.String)
+2026-12-07T13:44:18.384-03:00  INFO 18896 --- [agendafacil-api] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.agendafacil.AgendaFacilApplication for test class com.agendafacil.bdd.CucumberSpringConfiguration
+
+@cancelamento @falha @RN05
+Cenário: Não permitir cancelar um agendamento já cancelado                                 # features/cancelamento.feature:20
+  Dado que agora é "2026-12-10T10:00:00"                                                   # com.agendafacil.bdd.AgendamentoSteps.queAgoraE(java.lang.String)
+  Dado que existe um agendamento cancelado de "Corte de cabelo" para "2026-12-11T14:00:00" # com.agendafacil.bdd.AgendamentoSteps.queExisteUmAgendamentoCancelado(java.lang.String,java.lang.String)
+  Quando o cliente solicita o cancelamento desse agendamento                               # com.agendafacil.bdd.AgendamentoSteps.oClienteSolicitaOCancelamento()
+  Então o sistema deve rejeitar a solicitação com status 409 e código "ALREADY_CANCELLED"  # com.agendafacil.bdd.AgendamentoSteps.oSistemaDeveRejeitar(int,java.lang.String)
+  E o agendamento deve continuar com status "CANCELLED"                                    # com.agendafacil.bdd.AgendamentoSteps.oAgendamentoDeveContinuarComStatus(java.lang.String)
+2026-12-07T13:44:18.488-03:00  INFO 18896 --- [agendafacil-api] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.agendafacil.AgendaFacilApplication for test class com.agendafacil.bdd.CucumberSpringConfiguration
+
+@cancelamento @falha @RN05
+Cenário: Não permitir cancelar um agendamento inexistente                                     # features/cancelamento.feature:27
+  Dado que agora é "2026-12-10T10:00:00"                                                      # com.agendafacil.bdd.AgendamentoSteps.queAgoraE(java.lang.String)
+  Quando o cliente solicita o cancelamento do agendamento de id 9999                          # com.agendafacil.bdd.AgendamentoSteps.oClienteSolicitaOCancelamentoDoId(long)
+  Então o sistema deve rejeitar a solicitação com status 404 e código "APPOINTMENT_NOT_FOUND" # com.agendafacil.bdd.AgendamentoSteps.oSistemaDeveRejeitar(int,java.lang.String)
+
+11 Scenarios (11 passed)
+52 Steps (52 passed)
+0m8,972s
+
+
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 9.305 s -- in com.agendafacil.bdd.CucumberBddTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  12.708 s
+[INFO] Finished at: 2026-12-07T13:44:18-03:00
+[INFO] ------------------------------------------------------------------------
