@@ -89,28 +89,27 @@ mvn test "-Dtest=com.agendafacil.integration.**" # só os de integração HTTP
 |---|---|---|
 | Unitários das regras | `api/src/test/java/com/agendafacil/unit` | Implementados |
 | Integração HTTP | `api/src/test/java/com/agendafacil/integration` | Implementados |
-| BDD (Cucumber) | `api/src/test/java/com/agendafacil/bdd` e `api/src/test/resources/features` | Pendente |
+| BDD (Cucumber) | `api/src/test/java/com/agendafacil/bdd` e `api/src/test/resources/features` | Implementado; ver [cenários](docs/bdd.md) |
 | Fault Injection | `api/src/test/java/com/agendafacil/faultinjection` | Implementado; ver [análise e cenários](docs/fault-injection.md) |
 | Desempenho (k6) | `performance/` | Pendente |
 
 ## Desafio 1: BDD (Cucumber)
 
-> **Pendente.** Ainda não há cenários no repositório. O que segue é a convenção proposta, a validar
-> quando os testes forem entregues.
+São 9 cenários em Gherkin, escritos em português e com 11 execuções ao todo. Cobrem sucesso, falha e as regras
+RN01 a RN07, e chamam a API por HTTP real (RestAssured), com H2 em memória. Consulte
+[docs/bdd.md](docs/bdd.md) para a descrição dos cenários.
 
-Antes de rodar, o `api/pom.xml` precisa receber as dependências de teste `cucumber-java`,
-`cucumber-spring`, `cucumber-junit-platform-engine`, `junit-platform-suite` e `rest-assured`.
-
-| Item | Convenção |
+| Item | Local |
 |---|---|
 | Cenários (`.feature`) | `api/src/test/resources/features` |
-| Steps e classe executora | `api/src/test/java/com/agendafacil/bdd`, com nome da executora terminado em `Test` |
-| Relatório HTML | plugin `html:target/cucumber-report.html` |
-| Evidências | copiar o relatório e os prints para `docs/evidencias/bdd` |
+| Steps, configuração e executora (`CucumberBddTest`) | `api/src/test/java/com/agendafacil/bdd` |
+| Relatórios gerados | `api/target/cucumber-report.html` e `.json` |
+| Evidências | `docs/evidencias/bdd` (log do Maven e relatórios) |
 
 ```bash
 cd api
-mvn test "-Dtest=com.agendafacil.bdd.**"
+mvn test "-Dtest=com.agendafacil.bdd.**"                                       # todos os cenários
+mvn test "-Dtest=com.agendafacil.bdd.**" "-Dcucumber.filter.tags=@RN04"        # só uma regra
 ```
 
 ## Desafio 2: Fault Injection
