@@ -24,10 +24,10 @@ import org.springframework.test.web.servlet.ResultActions;
 @SpringBootTest
 @AutoConfigureMockMvc
 @Import(ApiIntegrationTest.FixedClock.class)
-abstract class ApiIntegrationTest {
+public abstract class ApiIntegrationTest {
 
-    static final String TODAY = "2026-12-10";
-    static final String TOMORROW = "2026-12-11";
+    protected static final String TODAY = "2026-12-10";
+    protected static final String TOMORROW = "2026-12-11";
 
     @TestConfiguration
     static class FixedClock {
@@ -39,40 +39,40 @@ abstract class ApiIntegrationTest {
     }
 
     @Autowired
-    MockMvc mvc;
+    protected MockMvc mvc;
 
     @Autowired
-    JdbcTemplate jdbc;
+    protected JdbcTemplate jdbc;
 
     @BeforeEach
-    void cleanAppointments() {
+    protected void cleanAppointments() {
         jdbc.update("DELETE FROM appointments");
     }
 
-    ResultActions book(long serviceId, String startTime) throws Exception {
+    protected ResultActions book(long serviceId, String startTime) throws Exception {
         return postAppointment("""
                 {"customerName":"Maria Silva","customerContact":"maria@email.com","serviceId":%d,"startTime":"%s"}
                 """.formatted(serviceId, startTime));
     }
 
-    ResultActions postAppointment(String body) throws Exception {
+    protected ResultActions postAppointment(String body) throws Exception {
         return mvc.perform(post("/appointments").contentType(MediaType.APPLICATION_JSON).content(body));
     }
 
-    long bookedId(long serviceId, String startTime) throws Exception {
+    protected long bookedId(long serviceId, String startTime) throws Exception {
         String json = book(serviceId, startTime).andReturn().getResponse().getContentAsString();
         return com.jayway.jsonpath.JsonPath.<Number>read(json, "$.id").longValue();
     }
 
-    ResultActions cancel(long id) throws Exception {
+    protected ResultActions cancel(long id) throws Exception {
         return mvc.perform(patch("/appointments/{id}/cancel", id));
     }
 
-    ResultActions fetch(String url) throws Exception {
+    protected ResultActions fetch(String url) throws Exception {
         return mvc.perform(get(url));
     }
 
-    int appointmentCount() {
+    protected int appointmentCount() {
         return jdbc.queryForObject("SELECT COUNT(*) FROM appointments", Integer.class);
     }
 }

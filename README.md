@@ -90,7 +90,7 @@ mvn test "-Dtest=com.agendafacil.integration.**" # só os de integração HTTP
 | Unitários das regras | `api/src/test/java/com/agendafacil/unit` | Implementados |
 | Integração HTTP | `api/src/test/java/com/agendafacil/integration` | Implementados |
 | BDD (Cucumber) | `api/src/test/java/com/agendafacil/bdd` e `api/src/test/resources/features` | Pendente |
-| Fault Injection | `api/src/test/java/com/agendafacil/faultinjection` | Pendente |
+| Fault Injection | `api/src/test/java/com/agendafacil/faultinjection` | Implementado; ver [análise e cenários](docs/fault-injection.md) |
 | Desempenho (k6) | `performance/` | Pendente |
 
 ## Desafio 1: BDD (Cucumber)
@@ -115,26 +115,17 @@ mvn test "-Dtest=com.agendafacil.bdd.**"
 
 ## Desafio 2: Fault Injection
 
-> **Pendente.** Ainda não há testes no repositório. O comando abaixo só funciona depois que houver
-> pelo menos um teste no pacote; antes disso o Maven falha por não encontrar testes.
+Os cenários simulam falhas ao criar e cancelar agendamentos e ao consultar disponibilidade. Eles
+conferem o status HTTP, a ausência de detalhes internos e a consistência dos dados após a falha.
+Consulte [docs/fault-injection.md](docs/fault-injection.md) para a descrição e análise.
 
 ```bash
 cd api
-mvn test "-Dtest=com.agendafacil.faultinjection.**"
+mvn test -Dtest=FaultInjectionApiTest
 ```
 
-Os testes vão em `api/src/test/java/com/agendafacil/faultinjection`, com nomes de classe terminados em
-`Test`, e já usam H2 automaticamente. Não é preciso adicionar dependências: basta substituir um bean com
-`@MockitoSpyBean` (há um exemplo em `integration/ErrorHandlingApiTest`).
-
-| Cenário | Ponto de injeção | Esperado |
-|---|---|---|
-| Criar agendamento (RF02) | `AppointmentRepository.save` | 503 `SERVICE_UNAVAILABLE` e nenhum registro salvo |
-| Cancelar agendamento (RF04) | `AppointmentRepository.save` | 503 e agendamento continua `CONFIRMED` |
-| Disponibilidade (RF05) | `ConflictChecker.occupiedWithin` | 503 para `DataAccessException`, sem detalhes internos |
-
-O status depende da exceção injetada: `DataAccessException` e `TransactionException` geram 503; qualquer
-outra gera 500 `INTERNAL_ERROR`. As evidências vão em `docs/evidencias/fault-injection`.
+Os testes usam H2 automaticamente, sem dependências adicionais. O log de execução é salvo em
+`docs/evidencias/fault-injection/maven-test.log`.
 
 ## Desafio 3: Desempenho (k6)
 
