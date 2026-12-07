@@ -5,6 +5,7 @@ API REST de agendamento de serviços, desenvolvida para o Trabalho Final de Test
 - Escopo: RF01 a RF05 e RN01 a RN07 — ver [funcionalidades e regras](docs/funcionalidades-e-regras.md)
 - Contrato e convenções: [decisões da Fase 0](docs/00-decisoes-fase0.md)
 - Stack: Java 21, Spring Boot 3.5, PostgreSQL, Flyway, JUnit 5, Mockito
+- Vídeo demonstrativo: [roteiro e o que mostrar em cada parte](docs/roteiro-video.md)
 
 ## Pré-requisitos
 
