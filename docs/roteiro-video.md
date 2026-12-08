@@ -116,27 +116,37 @@ falhar e, depois, conferimos a resposta HTTP e o estado do banco."
 
 **Objetivo:** mostrar os experimentos A (10 VUs) e B (30 VUs), ambos de 1 minuto, e comparar os resultados.
 
-**Fala sugerida:** "Escolhemos o endpoint X porque ... Rodamos os dois experimentos na mesma máquina,
-com o mesmo banco e a mesma massa de dados."
+**Fala sugerida:** "Escolhemos o `GET /appointments/availability`, porque cada requisição consulta o banco
+e calcula os conflitos de horário, e isso mostra melhor o efeito da carga do que uma simples listagem.
+Rodamos os dois experimentos na mesma máquina, com o banco zerado e a mesma massa de dados, que o próprio
+script cria."
 
 **Mostrar:**
-1. O script k6 em `performance/scripts/` e onde ele lê `VUS`, `DURATION` e `BASE_URL`.
+1. O script `performance/scripts/availability.js`: as `options` lendo `VUS`, `DURATION` e `BASE_URL`, o
+   `setup()` criando os 80 agendamentos e a função principal consultando a disponibilidade.
 2. O ambiente zerado (`docker compose down -v` e `up -d --build`), para mostrar as condições equivalentes.
-3. A execução do **experimento A** (ou um trecho acelerado na edição), com o resumo final do k6 na tela.
-4. O resumo do **experimento B**, que pode ser o mesmo comando, só com `VUS=30`.
-5. A tabela ou gráfico comparativo de `docs/desempenho.md`:
+3. A execução do **experimento A** (ou um trecho acelerado na edição), com o resumo final do k6 na tela:
+   ```bash
+   cd performance
+   k6 run -e VUS=10 -e DURATION=1m --summary-export=results/experimento-a.json scripts/availability.js
+   ```
+   Apontar as linhas `{ name:GET /appointments/availability }` do resumo.
+4. O resumo do **experimento B**, que é o mesmo comando com `VUS=30` (após zerar o banco de novo).
+5. A tabela comparativa de [`docs/desempenho.md`](desempenho.md):
 
    | Métrica | A (10 VUs) | B (30 VUs) | Variação |
-   |---|---|---|---|
-   | Tempo médio (`http_req_duration` avg) | | | |
-   | p95 (`http_req_duration` p(95)) | | | |
-   | RPS (`http_reqs`/s) | | | |
-   | Taxa de erros (`http_req_failed`) | | | |
+   |---|---:|---:|---:|
+   | Tempo médio | 9,42 ms | 21,52 ms | +128% |
+   | p95 | 23,46 ms | 51,53 ms | +120% |
+   | RPS | 983,6 | 1.280,5 | +30% |
+   | Taxa de erros | 0,00% | 0,00% | sem mudança |
 
-6. Análise: o tempo de resposta aumentou? A RPS cresceu na mesma proporção dos usuários? Houve erros?
-   Onde está o gargalo (pool de conexões, consulta de conflitos, CPU)?
-7. Melhorias: índice em `start_time`, cache da lista de serviços, ajuste do pool do Hikari,
-   paginação.
+6. Análise: os usuários triplicaram, mas a vazão subiu só 30% e o tempo de resposta mais que dobrou.
+   É saturação: as requisições a mais ficam na fila. A Lei de Little confirma (30 ÷ 1.280 ≈ 23 ms, perto
+   dos 21,5 ms medidos). Nenhum erro: a aplicação degrada só no tempo. Suspeitos do gargalo: o pool de
+   10 conexões do Hikari e a CPU dividida entre k6, API e banco no mesmo notebook.
+7. Melhorias: ajustar o pool do Hikari e medir com o Actuator, cache do catálogo de serviços, projeção
+   só de `start_time` e `end_time`, índice cobrindo `end_time` e rodar o k6 em outra máquina.
 
 > Uma execução de 1 minuto pode ser acelerada na edição. Mostre o início e o resumo final em tempo real.
 

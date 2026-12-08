@@ -92,7 +92,7 @@ mvn test "-Dtest=com.agendafacil.integration.**" # só os de integração HTTP
 | Integração HTTP | `api/src/test/java/com/agendafacil/integration` | Implementados |
 | BDD (Cucumber) | `api/src/test/java/com/agendafacil/bdd` e `api/src/test/resources/features` | Implementado; ver [cenários](docs/bdd.md) |
 | Fault Injection | `api/src/test/java/com/agendafacil/faultinjection` | Implementado; ver [análise e cenários](docs/fault-injection.md) |
-| Desempenho (k6) | `performance/` | Pendente |
+| Desempenho (k6) | `performance/` | Implementado; ver [resultados e análise](docs/desempenho.md) |
 
 ## Desafio 1: BDD (Cucumber)
 
@@ -129,29 +129,46 @@ Os testes usam H2 automaticamente, sem dependências adicionais. O log de execu�
 
 ## Desafio 3: Desempenho (k6)
 
-> **Pendente.** Ainda não há script no repositório. O comando abaixo supõe o arquivo
-> `performance/scripts/availability.js`, lendo as variáveis `BASE_URL`, `VUS` e `DURATION`.
+Os experimentos A (10 usuários) e B (30 usuários), de 1 minuto cada, medem o
+`GET /appointments/availability`. Consulte [docs/desempenho.md](docs/desempenho.md) para os resultados,
+a comparação e as melhorias propostas.
 
-O k6 roda em Docker, sem instalação. Na raiz do repositório, com um banco recém-criado:
+| Métrica | A (10 VUs) | B (30 VUs) |
+|---|---:|---:|
+| Tempo médio | 9,42 ms | 21,52 ms |
+| p95 | 23,46 ms | 51,53 ms |
+| Requisições por segundo | 983,6 | 1.280,5 |
+| Taxa de erros | 0,00% | 0,00% |
+
+| Item | Local |
+|---|---|
+| Script | `performance/scripts/availability.js` (lê `BASE_URL`, `VUS` e `DURATION`) |
+| Resumos exportados | `performance/results/experimento-a.json` e `experimento-b.json` |
+| Evidências | `docs/evidencias/desempenho` (saída completa do k6) |
+
+O `setup()` do script cria a massa de dados pela API (80 agendamentos) e se recusa a rodar se o banco já
+tiver agendamentos. Por isso, zere o banco antes de cada experimento. Na raiz do repositório:
 
 ```bash
 docker compose down -v
 docker compose up -d --build
 # aguarde http://localhost:8080/services responder
 
+cd performance
 # Experimento A: 10 usuários por 1 minuto
+k6 run -e VUS=10 -e DURATION=1m --summary-export=results/experimento-a.json scripts/availability.js
+```
+
+Para o experimento B, repita todos os passos com `VUS=30` e `results/experimento-b.json`.
+
+Sem o k6 instalado, ele roda em Docker (no Git Bash, prefixe com `MSYS_NO_PATHCONV=1`):
+
+```bash
 docker run --rm --add-host=host.docker.internal:host-gateway -v "${PWD}/performance:/perf" -w /perf grafana/k6 run -e BASE_URL=http://host.docker.internal:8080 -e VUS=10 -e DURATION=1m --summary-export=results/experimento-a.json scripts/availability.js
 ```
 
-Para o experimento B, repita todos os passos com `VUS=30` e `results/experimento-b.json`. No Git Bash,
-prefixe o `docker run` com `MSYS_NO_PATHCONV=1`.
-
-O script deve ler as variáveis assim:
-
-```js
-export const options = { vus: Number(__ENV.VUS || 10), duration: __ENV.DURATION || '1m' };
-// URL base: __ENV.BASE_URL
-```
+No resumo do k6, use as linhas `{ name:GET /appointments/availability }`, que excluem as requisições do
+`setup()`:
 
 | Métrica exigida | No resumo do k6 |
 |---|---|
@@ -160,9 +177,7 @@ export const options = { vus: Number(__ENV.VUS || 10), duration: __ENV.DURATION 
 | Requisições por segundo | `http_reqs` (valor por segundo) |
 | Taxa de erros | `http_req_failed` |
 
-Use a mesma máquina e a mesma massa de dados nos dois experimentos. Os `.json` de `performance/results`
-são ignorados pelo Git; para versionar um resultado, use `git add -f`. Prints e logs vão em
-`docs/evidencias/desempenho`.
+Os `.json` de `performance/results` são ignorados pelo Git; para versionar um resultado, use `git add -f`.
 
 ## Estrutura
 

@@ -1,0 +1,173 @@
+{
+    "metrics": {
+        "http_req_duration{expected_response:true}": {
+            "min": 2.4293,
+            "med": 17.0131,
+            "p(90)": 40.3923,
+            "p(95)": 51.6691,
+            "p(99)": 79.12807,
+            "max": 283.3557,
+            "avg": 21.550810408086242
+        },
+        "checks": {
+            "passes": 164460,
+            "fails": 0,
+            "value": 1
+        },
+        "http_req_failed": {
+            "passes": 0,
+            "fails": 82311,
+            "value": 0
+        },
+        "iteration_duration": {
+            "med": 17.3474,
+            "p(90)": 40.67647,
+            "p(95)": 51.85333500000001,
+            "p(99)": 79.33834700000016,
+            "max": 198.0951,
+            "avg": 21.86094786331012,
+            "min": 2.8011
+        },
+        "http_req_waiting": {
+            "avg": 21.089143331996873,
+            "min": 1.9379,
+            "med": 16.6218,
+            "p(90)": 39.6898,
+            "p(95)": 50.7836,
+            "p(99)": 77.75678999999992,
+            "max": 282.7304
+        },
+        "http_req_receiving": {
+            "p(90)": 1.0355,
+            "p(95)": 1.81025,
+            "p(99)": 5.6993,
+            "max": 55.3074,
+            "avg": 0.4243596797511849,
+            "min": 0,
+            "med": 0
+        },
+        "vus": {
+            "value": 30,
+            "min": 0,
+            "max": 30
+        },
+        "http_reqs{name:GET /appointments/availability}": {
+            "count": 82230,
+            "rate": 1280.497722722082,
+            "thresholds": {
+                "count>=0": false
+            }
+        },
+        "data_received": {
+            "rate": 324687.2413120725,
+            "count": 20850511
+        },
+        "http_req_tls_handshaking": {
+            "avg": 0,
+            "min": 0,
+            "med": 0,
+            "p(90)": 0,
+            "p(95)": 0,
+            "p(99)": 0,
+            "max": 0
+        },
+        "http_req_blocked": {
+            "min": 0,
+            "med": 0,
+            "p(90)": 0,
+            "p(95)": 0,
+            "p(99)": 1.0444899999999995,
+            "max": 75.2473,
+            "avg": 0.03186192732441598
+        },
+        "http_req_duration{name:GET /appointments/availability}": {
+            "med": 17.009349999999998,
+            "p(90)": 40.31715000000001,
+            "p(95)": 51.53303,
+            "p(99)": 78.89565100000019,
+            "max": 198.0951,
+            "avg": 21.52234781953042,
+            "min": 2.4293,
+            "thresholds": {
+                "avg>=0": false
+            }
+        },
+        "http_reqs": {
+            "rate": 1281.7590667028737,
+            "count": 82311
+        },
+        "iterations": {
+            "count": 82230,
+            "rate": 1280.497722722082
+        },
+        "http_req_duration": {
+            "p(90)": 40.3923,
+            "p(95)": 51.6691,
+            "p(99)": 79.12807,
+            "max": 283.3557,
+            "avg": 21.550810408086242,
+            "min": 2.4293,
+            "med": 17.0131
+        },
+        "vus_max": {
+            "value": 30,
+            "min": 30,
+            "max": 30
+        },
+        "http_req_sending": {
+            "p(99)": 0.7154,
+            "max": 16.7327,
+            "avg": 0.03730739633827811,
+            "min": 0,
+            "med": 0,
+            "p(90)": 0,
+            "p(95)": 0.34130000000000005
+        },
+        "data_sent": {
+            "count": 10135154,
+            "rate": 157826.11718883135
+        },
+        "http_req_failed{name:GET /appointments/availability}": {
+            "passes": 0,
+            "fails": 82230,
+            "thresholds": {
+                "rate>=0": false
+            },
+            "value": 0
+        },
+        "http_req_connecting": {
+            "min": 0,
+            "med": 0,
+            "p(90)": 0,
+            "p(95)": 0,
+            "p(99)": 0.523119999999972,
+            "max": 8.0609,
+            "avg": 0.0186885009294019
+        }
+    },
+    "setup_data": {
+        "created": 80
+    },
+    "root_group": {
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+                "status 200": {
+                    "name": "status 200",
+                    "path": "::status 200",
+                    "id": "fad9fa412b86fcb03bee97c80dcd61f1",
+                    "passes": 82230,
+                    "fails": 0
+                },
+                "lista de horários presente": {
+                    "name": "lista de horários presente",
+                    "path": "::lista de horários presente",
+                    "id": "01f3dfa9697dc559771a40196c8ba09f",
+                    "passes": 82230,
+                    "fails": 0
+                }
+            }
+    }
+}
