@@ -1,0 +1,173 @@
+{
+    "root_group": {
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+                "status 200": {
+                    "name": "status 200",
+                    "path": "::status 200",
+                    "id": "fad9fa412b86fcb03bee97c80dcd61f1",
+                    "passes": 61325,
+                    "fails": 0
+                },
+                "lista de horários presente": {
+                    "name": "lista de horários presente",
+                    "path": "::lista de horários presente",
+                    "id": "01f3dfa9697dc559771a40196c8ba09f",
+                    "passes": 61325,
+                    "fails": 0
+                }
+            },
+        "name": ""
+    },
+    "metrics": {
+        "http_req_duration": {
+            "med": 6.928,
+            "p(90)": 17.7797,
+            "p(95)": 23.557475,
+            "p(99)": 41.624464999999965,
+            "max": 241.6559,
+            "avg": 9.446909557697985,
+            "min": 1.1905
+        },
+        "http_req_duration{expected_response:true}": {
+            "p(99)": 41.624464999999965,
+            "max": 241.6559,
+            "avg": 9.446909557697985,
+            "min": 1.1905,
+            "med": 6.928,
+            "p(90)": 17.7797,
+            "p(95)": 23.557475
+        },
+        "http_req_failed{name:GET /appointments/availability}": {
+            "passes": 0,
+            "fails": 61325,
+            "thresholds": {
+                "rate>=0": false
+            },
+            "value": 0
+        },
+        "http_reqs{name:GET /appointments/availability}": {
+            "count": 61325,
+            "rate": 983.5685195491039,
+            "thresholds": {
+                "count>=0": false
+            }
+        },
+        "http_req_blocked": {
+            "min": 0,
+            "med": 0,
+            "p(90)": 0,
+            "p(95)": 0,
+            "p(99)": 1.0588599999999977,
+            "max": 58.5648,
+            "avg": 0.02862670748786762
+        },
+        "http_req_sending": {
+            "p(90)": 0,
+            "p(95)": 0,
+            "p(99)": 0.6085949999999998,
+            "max": 50.5193,
+            "avg": 0.03179644497280398,
+            "min": 0,
+            "med": 0
+        },
+        "http_req_waiting": {
+            "avg": 9.15472736540405,
+            "min": 1.1905,
+            "med": 6.6848,
+            "p(90)": 17.3404,
+            "p(95)": 22.9253,
+            "p(99)": 40.467459999999946,
+            "max": 241.1311
+        },
+        "iterations": {
+            "rate": 983.5685195491039,
+            "count": 61325
+        },
+        "data_sent": {
+            "count": 7563839,
+            "rate": 121313.55772258907
+        },
+        "checks": {
+            "fails": 0,
+            "passes": 122650,
+            "value": 1
+        },
+        "iteration_duration": {
+            "med": 7.205,
+            "p(90)": 18.17234,
+            "p(95)": 24.04249999999997,
+            "p(99)": 42.92523200000002,
+            "max": 131.4275,
+            "avg": 9.755943721157772,
+            "min": 1.5978
+        },
+        "http_req_failed": {
+            "passes": 0,
+            "fails": 61406,
+            "value": 0
+        },
+        "http_req_receiving": {
+            "med": 0,
+            "p(90)": 0.589,
+            "p(95)": 1.018075,
+            "p(99)": 2.9280099999999774,
+            "max": 65.7059,
+            "avg": 0.260385747321109,
+            "min": 0
+        },
+        "vus": {
+            "value": 10,
+            "min": 0,
+            "max": 10
+        },
+        "http_req_duration{name:GET /appointments/availability}": {
+            "med": 6.919,
+            "p(90)": 17.71866,
+            "p(95)": 23.4653,
+            "p(99)": 41.50337600000001,
+            "max": 128.3092,
+            "avg": 9.42232693355079,
+            "min": 1.1905,
+            "thresholds": {
+                "avg>=0": false
+            }
+        },
+        "http_req_connecting": {
+            "p(90)": 0,
+            "p(95)": 0,
+            "p(99)": 0.5286549999999973,
+            "max": 20.6676,
+            "avg": 0.017103675536592512,
+            "min": 0,
+            "med": 0
+        },
+        "data_received": {
+            "count": 15557735,
+            "rate": 249524.63728474977
+        },
+        "vus_max": {
+            "min": 10,
+            "max": 10,
+            "value": 10
+        },
+        "http_req_tls_handshaking": {
+            "p(99)": 0,
+            "max": 0,
+            "avg": 0,
+            "min": 0,
+            "med": 0,
+            "p(90)": 0,
+            "p(95)": 0
+        },
+        "http_reqs": {
+            "count": 61406,
+            "rate": 984.867647964652
+        }
+    },
+    "setup_data": {
+        "created": 80
+    }
+}
