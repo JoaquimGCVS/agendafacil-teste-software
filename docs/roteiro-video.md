@@ -15,7 +15,7 @@ as telas reais.
 | 2 | BDD | P3 | 2 a 3 min | 3 e 4 | Alguns cenários e a execução deles |
 | 3 | Fault Injection | P4 | 2 a 3 min | 5 e 6 | Pontos de injeção, testes rodando e discussão dos resultados |
 | 4 | Teste de Desempenho | P5 | 3 min | 7 e 8 | Execução dos experimentos, métricas e comparação A × B |
-| 5 | Conclusão | P2 | 1 a 2 min | 9 | Aprendizados, limitações e melhorias propostas |
+| 5 | Casos de teste e conclusão | P2 | 2 min | 9 e 10 | Aprendizados, limitações e melhorias propostas |
 
 Total: **10 a 14 minutos**.
 
@@ -153,9 +153,10 @@ falhar e, depois, conferimos a resposta HTTP e o estado do banco."
    - **Dados consistentes:** no cancelamento, a transação faz rollback, então o status continua
      `CONFIRMED` e o horário segue ocupado; na criação, nada é salvo;
    - **Limitações:** os testes não simulam queda real do PostgreSQL, falha no commit nem concorrência.
-5. **Melhorias propostas:** retry com backoff e header `Retry-After` nas falhas temporárias, timeout e
-   circuit breaker no acesso ao banco, ID de correlação no 500 para achar o erro no log, e lock ou
-   constraint contra agendamentos simultâneos.
+5. **Slide 6** (falha no cancelamento), que resume o cenário, o `doThrow(...)` e as melhorias.
+6. **Melhorias propostas:** retry com backoff em operações seguras (idempotentes) e header `Retry-After`
+   no 503, timeout e circuit breaker no acesso ao banco, ID de correlação no 500 para achar o erro no
+   log, e teste de queda real do PostgreSQL.
 
 Referência: [docs/fault-injection.md](fault-injection.md).
 
@@ -190,7 +191,7 @@ Rodamos os dois experimentos na mesma máquina, com o banco zerado e a mesma mas
    [`docs/evidencias/desempenho/k6-experimento-b.log`](evidencias/desempenho/k6-experimento-b.log).
 5. No resumo do k6, apontar as linhas `{ name:GET /appointments/availability }`, que excluem o `setup()`:
    `http_req_duration` (`avg` e `p(95)`), `http_reqs` (por segundo) e `http_req_failed`.
-6. **Slide 8**, com a comparação. Usar os valores registrados no documento; os da execução ao vivo variam
+6. **Slide 8** ("O triplo de usuários rendeu só 30% mais vazão"), com a comparação. Usar os valores registrados no documento; os da execução ao vivo variam
    um pouco.
 
    | Métrica | A (10 VUs) | B (30 VUs) | Variação |
@@ -206,9 +207,9 @@ Rodamos os dois experimentos na mesma máquina, com o banco zerado e a mesma mas
      que o tempo extra é, quase todo, espera na fila.
    - Não houve erros: a aplicação degradou só no tempo de resposta.
    - Suspeitos do gargalo: o pool do Hikari, com 10 conexões, e o k6 disputando CPU na mesma máquina.
-8. **Melhorias propostas:** aumentar o pool do Hikari e medir de novo com o Actuator, cache do catálogo
-   de serviços, consulta com projeção só dos horários, rodar o k6 em outra máquina e aquecer a JVM antes
-   de medir.
+8. **Melhorias propostas** (as mesmas do slide 8): testar um pool maior e medir com o Actuator, cache do
+   catálogo de serviços, rodar o k6 em outra máquina e aquecer a JVM antes de medir. O documento ainda
+   propõe uma consulta com projeção só dos horários.
 
 > Uma execução de 1 minuto pode ser acelerada na edição. Mostre o comando, o início e o resumo final em
 > tempo real.
@@ -217,30 +218,44 @@ Referência: [docs/desempenho.md](desempenho.md).
 
 ---
 
-## 5. Conclusão (P2)
+## 5. Casos de teste e conclusão (P2)
 
-**Objetivo:** fechar com uma visão crítica, como pedem as considerações finais do enunciado ("testar,
-observar, questionar e propor melhorias").
+**Objetivo:** mostrar que, além dos três desafios, a API tem testes unitários e de integração, e fechar
+com uma visão crítica, como pedem as considerações finais do enunciado ("testar, observar, questionar e
+propor melhorias").
 
 **Mostrar:**
 
-1. **Tela real:** a suíte inteira rodando, na pasta `api`:
+1. **Slide 9** (casos de teste, do domínio à API), com quatro exemplos:
+   - unitário: agenda ocupada das 10h às 11h e pedido das 10h15 às 10h45, os intervalos conflitam;
+   - unitário: serviço de 60 min às 17h30 é rejeitado, pois termina após as 18h;
+   - integração: `POST /appointments` sem o nome do cliente devolve `400 VALIDATION_ERROR` sem salvar nada;
+   - integração: Corte + Barba às 14h devolve `201 CONFIRMED`, terminando às 15h, com um registro salvo.
+2. **Tela real:** `TimeSlotTest.java` e `BusinessHoursTest.java`, com as entradas parametrizadas, e
+   `CreationApiTest.java`, nos métodos `rejectsInvalidBody` e `createsConfirmedAppointment`. Opcional:
+   rodar só esses exemplos, na pasta `api`, e destacar `Tests run: 37, Failures: 0`:
+
+   ```bash
+   mvn test "-Dtest=TimeSlotTest,BusinessHoursTest,CreationApiTest"
+   ```
+
+3. **Tela real:** a suíte inteira rodando, na pasta `api`:
 
    ```bash
    mvn test
    ```
 
    Destacar `Tests run: 74, Failures: 0`: 22 unitários, 38 de integração, 11 BDD e 3 de fault injection.
-2. **Slide 9**, com os três tópicos:
-   - **Aprendizados:** o BDD aproximou os testes das regras de negócio; o fault injection mostrou a
-     importância da transação e do tratamento global de erros; o teste de carga mostrou o ponto de
-     saturação da aplicação.
-   - **Limitações:** agendamentos simultâneos sem trava (race condition), testes com H2 em vez de
-     PostgreSQL, k6 na mesma máquina da aplicação, massa de dados pequena, agenda única e sem
-     autenticação.
-   - **Melhorias:** lock pessimista ou constraint de exclusão no banco, retry e circuit breaker, ajuste
-     do pool de conexões, cache e testes de carga em ambiente isolado.
-3. Fechar com o repositório no GitHub, mostrando o README e a pasta `docs/`.
+4. **Slide 10** (conclusão), com os três tópicos:
+   - **Aprendizados:** o BDD aproximou os testes das regras de negócio; as falhas mostraram o valor da
+     transação e do tratamento global de erros; a carga deu sinais de saturação. Na fala, citar um
+     exemplo de cada desafio: o Gherkin deixou explícita a regra de sobreposição, o rollback preservou a
+     reserva no cancelamento com falha e a vazão cresceu bem menos que o número de usuários.
+   - **Limitações:** reservas simultâneas ficaram fora da suíte, os testes automatizados usaram H2 em
+     vez de PostgreSQL, e o k6 rodou no mesmo notebook da API com só 80 agendamentos.
+   - **Melhorias:** testar uma constraint de exclusão ou lock contra reservas simultâneas, avaliar retry
+     com backoff e circuit breaker, e medir o efeito do ajuste do pool e do cache do catálogo.
+5. Fechar com o repositório no GitHub, mostrando o README e a pasta `docs/`.
 
 ---
 
