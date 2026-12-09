@@ -1,0 +1,371 @@
+:root {
+  --ink: #172b29;
+  --muted: #506560;
+  --paper: #fcfaf4;
+  --rule: #cdd9d0;
+  --teal: #146959;
+  --mint: #dcece0;
+  --amber: #f6d69e;
+  --mono: "IBM Plex Mono", "DejaVu Sans Mono", Consolas, monospace;
+}
+
+.slidev-layout {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Inter", "Segoe UI", Arial, sans-serif;
+  padding: 43px 58px 41px;
+  line-height: 1.35;
+}
+
+.slidev-layout h1 {
+  margin: 0 0 15px;
+  color: var(--ink);
+  font-size: 39px;
+  font-weight: 750;
+  letter-spacing: -0.042em;
+  line-height: 1.08;
+}
+
+.slidev-layout h2 {
+  color: var(--teal);
+  font-size: 20px;
+  font-weight: 720;
+}
+
+.slidev-layout p {
+  margin: 0;
+}
+
+.slidev-layout code {
+  font-family: var(--mono);
+  font-size: 0.83em;
+}
+
+.slidev-layout :not(pre) > code::before,
+.slidev-layout :not(pre) > code::after {
+  content: none;
+}
+
+.slidev-layout .lede {
+  color: var(--muted);
+  font-size: 20px;
+  margin-bottom: 25px;
+}
+
+.slidev-layout .source {
+  position: absolute;
+  bottom: 33px;
+  left: 58px;
+  right: 58px;
+  border-top: 1px solid var(--rule);
+  padding-top: 10px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.slidev-layout.opening {
+  padding-top: 111px;
+  background: #123b33;
+  color: #f7faf2;
+}
+
+.slidev-layout.opening h1 {
+  color: inherit;
+  font-size: 103px;
+  line-height: 1;
+  letter-spacing: -0.075em;
+  margin: 27px 0 21px;
+}
+
+.cover-label, .cover-sub {
+  color: #b9dec7;
+  font-size: 17px;
+  font-weight: 620;
+}
+
+.cover-summary {
+  color: #f1f5eb;
+  font-size: 28px;
+  max-width: 580px;
+}
+
+.cover-rule {
+  width: 109px;
+  height: 4px;
+  background: #83cda9;
+  margin: 37px 0 16px;
+}
+
+.api-layout, .bdd-layout {
+  display: grid;
+  align-items: start;
+  gap: 40px;
+  grid-template-columns: 1.2fr 1fr;
+  margin-top: 28px;
+}
+
+.slidev-layout .api-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.slidev-layout .api-list li {
+  margin: 0;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 20px;
+}
+
+.api-list span {
+  color: var(--teal);
+  font: 700 14px var(--mono);
+  display: inline-block;
+  width: 67px;
+}
+
+.side-detail {
+  border-left: 3px solid var(--teal);
+  padding-left: 23px;
+}
+
+.side-detail h2 {
+  margin: 0 0 13px;
+}
+
+.slidev-layout .side-detail p {
+  font-size: 19px;
+  margin: 0 0 12px;
+}
+
+.timeline {
+  width: 670px;
+  margin: 20px auto 26px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  row-gap: 7px;
+  font-size: 17px;
+}
+
+.timeline-axis {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 5px;
+  font-family: var(--mono);
+  font-size: 14px;
+}
+
+.timeline-axis span:nth-child(2) { text-align: center; }
+.timeline-axis span:last-child { text-align: right; }
+
+.timeline-booked, .timeline-request {
+  padding: 9px 14px;
+  font-weight: 650;
+}
+
+.timeline-booked {
+  grid-column: 1 / -1;
+  color: white;
+  background: var(--teal);
+}
+
+.timeline-request {
+  grid-column: 2;
+  background: var(--amber);
+}
+
+.scenario, .check-flow {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.scenario > div, .check-flow > div {
+  border-top: 2px solid var(--rule);
+  padding-top: 10px;
+}
+
+.scenario b, .check-flow span {
+  color: var(--teal);
+  font-weight: 740;
+}
+
+.scenario p {
+  font-size: 17px;
+  padding-top: 5px;
+}
+
+.bdd-layout {
+  grid-template-columns: 0.97fr 1.03fr;
+  gap: 30px;
+}
+
+.slidev-layout .outcomes p {
+  border-top: 1px solid var(--rule);
+  padding: 14px 0;
+  color: var(--muted);
+  font-size: 17px;
+}
+
+.outcomes b, .outcomes span {
+  display: block;
+}
+
+.outcomes b {
+  color: var(--ink);
+  font-size: 20px;
+  margin-bottom: 5px;
+}
+
+.terminal {
+  background: #142d29;
+  color: #d7f1dd;
+  padding: 22px 23px 20px;
+  border-radius: 4px;
+}
+
+.terminal-label {
+  color: #a6c8b6;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.slidev-layout .terminal pre {
+  background: transparent;
+  color: #ebf9e9;
+  font: 600 19px/1.56 var(--mono);
+  padding: 0;
+  margin: 17px 0;
+  white-space: pre-wrap;
+}
+
+.terminal-command {
+  border-top: 1px solid #46665a;
+  padding-top: 11px;
+  white-space: nowrap;
+}
+
+.slidev-layout .terminal-command > code {
+  color: inherit;
+  background: transparent;
+  padding: 0;
+}
+
+.slidev-layout .data {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 18px;
+  font-size: 17px;
+}
+
+.slidev-layout .data th,
+.slidev-layout .data td {
+  text-align: left;
+  padding: 12px 9px;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: middle;
+}
+
+.slidev-layout .data th {
+  color: var(--teal);
+  font-size: 15px;
+  font-weight: 730;
+}
+
+.fault small {
+  display: block;
+  color: var(--muted);
+  margin-top: 5px;
+  font-size: 13px;
+}
+
+.fault th:first-child { width: 17%; }
+.fault th:nth-child(2) { width: 32%; }
+.fault th:nth-child(3) { width: 21%; }
+
+.check-flow {
+  margin: 33px 0 29px;
+}
+
+.check-flow b {
+  display: block;
+  margin-top: 9px;
+  font-size: 18px;
+}
+
+.wide {
+  max-width: 775px;
+}
+
+.endpoint {
+  font-size: 23px;
+  color: var(--teal);
+  margin: 15px 0 25px;
+}
+
+.experiments {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 26px;
+}
+
+.experiments > div {
+  border-top: 3px solid var(--teal);
+  padding: 12px 0;
+}
+
+.experiments span {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--teal);
+}
+
+.experiments strong {
+  display: block;
+  font-size: 68px;
+  line-height: 1.12;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.experiments p {
+  font-size: 17px;
+}
+
+.method {
+  margin-top: 19px;
+  color: var(--muted);
+  font-size: 18px;
+  max-width: 800px;
+}
+
+.slidev-layout .metrics th,
+.slidev-layout .metrics td {
+  padding: 12px 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.metrics .highlight {
+  background: var(--mint);
+  color: var(--teal);
+  font-weight: 760;
+}
+
+.conclusion {
+  margin-top: 24px;
+}
+
+.slidev-layout .conclusion p {
+  display: grid;
+  grid-template-columns: 230px 1fr;
+  gap: 18px;
+  padding: 20px 0;
+  line-height: 1.45;
+}
+
+.slidev-layout .suite-summary {
+  font-weight: 700;
+  color: var(--teal);
+}

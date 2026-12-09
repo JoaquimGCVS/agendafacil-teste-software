@@ -1,0 +1,38 @@
+AgendaFácil · Evidência de execução Maven
+09/12/2026 · JDK 21 · Maven 3.9.11 · H2 em memória
+Trechos da saída das execuções feitas durante a preparação dos slides.
+
+Suíte completa
+$ mvn test
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.148 s -- in com.agendafacil.faultinjection.FaultInjectionApiTest
+[INFO] Tests run: 19, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.906 s -- in com.agendafacil.integration.CreationApiTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.163 s -- in com.agendafacil.integration.ErrorHandlingApiTest
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.271 s -- in com.agendafacil.integration.QueryCancelAvailabilityApiTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.041 s -- in com.agendafacil.unit.AppointmentServiceTest
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.047 s -- in com.agendafacil.unit.BusinessHoursTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.021 s -- in com.agendafacil.unit.TimeSlotTest
+11 Scenarios (11 passed)
+52 Steps (52 passed)
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.448 s -- in com.agendafacil.bdd.CucumberBddTest
+[INFO] Tests run: 74, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+[INFO] Finished at: 2026-12-09T11:49:26-03:00
+
+BDD
+$ mvn test "-Dtest=com.agendafacil.bdd.**"
+11 Scenarios (11 passed)
+52 Steps (52 passed)
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.110 s -- in com.agendafacil.bdd.CucumberBddTest
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+[INFO] Finished at: 2026-12-09T12:17:59-03:00
+
+Injeção de falhas
+$ mvn test -Dtest=FaultInjectionApiTest
+2026-12-09T11:50:36.859-03:00 ERROR 201 --- [agendafacil-api] [           main] c.a.exception.GlobalExceptionHandler     : Falha de acesso a dados em /appointments/1/cancel
+2026-12-09T11:50:36.974-03:00 ERROR 201 --- [agendafacil-api] [           main] c.a.exception.GlobalExceptionHandler     : Falha de acesso a dados em /appointments
+2026-12-09T11:50:36.993-03:00 ERROR 201 --- [agendafacil-api] [           main] c.a.exception.GlobalExceptionHandler     : Erro inesperado em /appointments/availability
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.588 s -- in com.agendafacil.faultinjection.FaultInjectionApiTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+[INFO] Finished at: 2026-12-09T11:50:37-03:00
