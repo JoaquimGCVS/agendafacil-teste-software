@@ -299,6 +299,23 @@
   max-width: 775px;
 }
 
+.slidev-layout .fault-code {
+  background: var(--mint);
+  color: var(--ink);
+  font: 14px/1.5 var(--mono);
+  margin: 0 0 20px;
+  max-width: 775px;
+  padding: 11px 17px;
+}
+
+.cases th:first-child { width: 14%; }
+.cases th:nth-child(2) { width: 35%; }
+.cases th:last-child { width: 15%; }
+.cases td:last-child {
+  color: var(--teal);
+  font-weight: 700;
+}
+
 .endpoint {
   font-size: 23px;
   color: var(--teal);

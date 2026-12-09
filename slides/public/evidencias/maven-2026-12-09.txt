@@ -2,21 +2,30 @@ AgendaFácil · Evidência de execução Maven
 09/12/2026 · JDK 21 · Maven 3.9.11 · H2 em memória
 Trechos da saída das execuções feitas durante a preparação dos slides.
 
-Suíte completa
+Suíte completa · reexecução da revisão
 $ mvn test
-[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.148 s -- in com.agendafacil.faultinjection.FaultInjectionApiTest
-[INFO] Tests run: 19, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.906 s -- in com.agendafacil.integration.CreationApiTest
-[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.163 s -- in com.agendafacil.integration.ErrorHandlingApiTest
-[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.271 s -- in com.agendafacil.integration.QueryCancelAvailabilityApiTest
-[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.041 s -- in com.agendafacil.unit.AppointmentServiceTest
-[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.047 s -- in com.agendafacil.unit.BusinessHoursTest
-[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.021 s -- in com.agendafacil.unit.TimeSlotTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.233 s -- in com.agendafacil.faultinjection.FaultInjectionApiTest
+[INFO] Tests run: 19, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.885 s -- in com.agendafacil.integration.CreationApiTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.812 s -- in com.agendafacil.integration.ErrorHandlingApiTest
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.246 s -- in com.agendafacil.integration.QueryCancelAvailabilityApiTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.034 s -- in com.agendafacil.unit.AppointmentServiceTest
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.044 s -- in com.agendafacil.unit.BusinessHoursTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.022 s -- in com.agendafacil.unit.TimeSlotTest
 11 Scenarios (11 passed)
 52 Steps (52 passed)
-[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.448 s -- in com.agendafacil.bdd.CucumberBddTest
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.201 s -- in com.agendafacil.bdd.CucumberBddTest
 [INFO] Tests run: 74, Failures: 0, Errors: 0, Skipped: 0
 [INFO] BUILD SUCCESS
-[INFO] Finished at: 2026-12-09T11:49:26-03:00
+[INFO] Finished at: 2026-12-09T14:09:13-03:00
+
+Casos de teste do slide · execução direcionada
+$ mvn test "-Dtest=TimeSlotTest,BusinessHoursTest,CreationApiTest"
+[INFO] Tests run: 19, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.162 s -- in com.agendafacil.integration.CreationApiTest
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.063 s -- in com.agendafacil.unit.BusinessHoursTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.024 s -- in com.agendafacil.unit.TimeSlotTest
+[INFO] Tests run: 37, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+[INFO] Finished at: 2026-12-09T14:09:30-03:00
 
 BDD
 $ mvn test "-Dtest=com.agendafacil.bdd.**"

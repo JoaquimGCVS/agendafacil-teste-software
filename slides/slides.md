@@ -152,6 +152,9 @@ class: paper
   <div><span>Banco e API</span><b><code>CONFIRMED</code> · 14h indisponível</b></div>
 </div>
 
+<pre class="fault-code">doThrow(new DataAccessResourceFailureException("falha simulada ao cancelar"))
+        .when(appointments).save(any(Appointment.class));</pre>
+
 <div class="terminal wide">
   <div class="terminal-label">FaultInjectionApiTest · execução de 09/12/2026</div>
   <pre>Tests run: 3, Failures: 0, Errors: 0, Skipped: 0</pre>
@@ -216,6 +219,36 @@ class: paper
 Mostre os resumos reais em docs/evidencias/desempenho/k6-experimento-a.log e k6-experimento-b.log. Use as linhas nomeadas do endpoint. Para RPS, os números da tabela usam a contagem filtrada e a duração total do k6, que inclui o setup. p95 significa que cerca de 95% das respostas ficaram até aquele tempo.
 
 As duas rodadas partiram com JVM fria. O mesmo notebook recebeu k6, API e PostgreSQL. O pool padrão tinha 10 conexões; o teste não mediu espera por conexão nem CPU, então não identifica a causa do aumento de latência. Meça conexões pendentes com Actuator e CPU por contêiner, depois repita com aquecimento, massa maior e gerador de carga isolado. Avalie cache do catálogo ou projeção de horários após medir.
+-->
+
+---
+class: paper
+---
+
+# Casos de teste · Do domínio à API
+
+<div class="lede">Quatro exemplos dos testes unitários e de integração executados com JUnit.</div>
+
+<table class="data cases">
+  <thead><tr><th>Camada</th><th>Entrada e condição inicial</th><th>Resultado esperado</th><th>Execução</th></tr></thead>
+  <tbody>
+    <tr><td>Unitário</td><td>Agenda ocupada das 10h às 11h. Pedido das 10h15 às 10h45.</td><td>Os intervalos conflitam.</td><td>Aprovado</td></tr>
+    <tr><td>Unitário</td><td>Serviço de 60 min às 17h30.</td><td>Horário rejeitado, pois termina após as 18h.</td><td>Aprovado</td></tr>
+    <tr><td>Integração</td><td><code>POST /appointments</code> sem o nome do cliente.</td><td><code>400 VALIDATION_ERROR</code> e zero registros persistidos.</td><td>Aprovado</td></tr>
+    <tr><td>Integração</td><td>Corte + Barba às 14h em horário livre.</td><td><code>201 CONFIRMED</code>, término às 15h e um registro persistido.</td><td>Aprovado</td></tr>
+  </tbody>
+</table>
+
+<div class="source">22 unitários + 38 de integração · Maven e H2 · 09/12/2026</div>
+
+<!--
+P2 · Casos de teste e conclusão (slides 9–10).
+
+Abra TimeSlotTest.java e BusinessHoursTest.java para mostrar entradas parametrizadas. No primeiro caso, o método overlaps deve retornar true nas duas ordens. No segundo, BusinessHours.allows deve retornar false.
+
+Abra CreationApiTest.java e mostre rejectsInvalidBody e createsConfirmedAppointment. Explique que a integração passa pelo Spring MVC e verifica o contrato HTTP e a persistência em H2.
+
+No terminal, na pasta api, rode mvn test. A suíte completa executa unitários, integração, BDD e injeção de falhas. Se quiser gravar apenas os exemplos deste slide, rode mvn test "-Dtest=TimeSlotTest,BusinessHoursTest,CreationApiTest".
 -->
 
 ---
