@@ -127,8 +127,8 @@ class: paper
 <table class="data fault">
   <thead><tr><th>Operação</th><th>Ponto de injeção</th><th>Resposta</th><th>Verificação</th></tr></thead>
   <tbody>
-    <tr><td>Criar</td><td><code>AppointmentRepository.save</code><small>Falha de acesso a dados</small></td><td><b>503</b><small>SERVICE_UNAVAILABLE</small></td><td>Zero agendamentos persistidos.</td></tr>
-    <tr><td>Cancelar</td><td><code>AppointmentRepository.save</code><small>Falha de acesso a dados</small></td><td><b>503</b><small>SERVICE_UNAVAILABLE</small></td><td>Status <code>CONFIRMED</code> e horário ainda ocupado.</td></tr>
+    <tr><td>Criar</td><td><code>AppointmentRepository.save</code><small>Exceção simulada ao salvar</small></td><td><b>503</b><small>SERVICE_UNAVAILABLE</small></td><td>Zero agendamentos persistidos.</td></tr>
+    <tr><td>Cancelar</td><td><code>AppointmentRepository.save</code><small>Exceção simulada ao salvar</small></td><td><b>503</b><small>SERVICE_UNAVAILABLE</small></td><td>Status <code>CONFIRMED</code> e horário ainda ocupado.</td></tr>
     <tr><td>Ver disponibilidade</td><td><code>ConflictChecker.occupiedWithin</code><small>Exceção inesperada</small></td><td><b>500</b><small>INTERNAL_ERROR</small></td><td>Resposta genérica, sem a mensagem interna.</td></tr>
   </tbody>
 </table>
@@ -144,16 +144,13 @@ As duas primeiras operações usam DataAccessResourceFailureException. A consult
 class: paper fault-detail
 ---
 
-# Falha no cancelamento · O horário segue ocupado
+# Fault Injection · Resultados dos testes
 
 <div class="check-flow">
-  <div><span>Injeção</span><b><code>save()</code> lança exceção</b></div>
-  <div><span>Resposta</span><b>HTTP 503</b></div>
-  <div><span>Banco e API</span><b><code>CONFIRMED</code> · 14h indisponível</b></div>
+  <div><span>Execução</span><b>3 testes aprovados</b></div>
+  <div><span>Respostas</span><b>503 · 503 · 500</b></div>
+  <div><span>Verificações</span><b>Sem detalhe interno · dados consistentes</b></div>
 </div>
-
-<pre class="fault-code">doThrow(new DataAccessResourceFailureException("falha simulada ao cancelar"))
-        .when(appointments).save(any(Appointment.class));</pre>
 
 <div class="terminal wide">
   <div class="terminal-label">FaultInjectionApiTest · execução de 09/12/2026</div>
@@ -161,16 +158,12 @@ class: paper fault-detail
   <div class="terminal-command"><code>mvn test -Dtest=FaultInjectionApiTest</code></div>
 </div>
 
-<div class="method improvements"><b>Melhorias:</b> retry com backoff em operações seguras e <code>Retry-After</code> no 503 · timeout e circuit breaker no acesso ao banco · ID de correlação no 500 · teste de queda real do PostgreSQL.</div>
-
 <div class="source">Os testes simulam falhas no Spring com H2. Queda do PostgreSQL e falha no commit ficam fora do experimento.</div>
 
 <!--
-Abra FaultInjectionApiTest.java e mostre doThrow, a consulta SQL do status e a asserção da disponibilidade. O cancelamento muda a entidade antes de chamar save; o teste verifica que a transação é revertida após a exceção.
+Abra FaultInjectionApiTest.java para mostrar os pontos de injeção e as verificações de resposta e consistência. Rode mvn test -Dtest=FaultInjectionApiTest dentro de api. As mensagens ERROR de acesso a dados e erro inesperado fazem parte da simulação. No slide 6, destaque que os três testes passaram, as respostas esperadas foram retornadas sem detalhes internos e os dados permaneceram consistentes nos cenários cobertos.
 
-Rode mvn test -Dtest=FaultInjectionApiTest dentro de api. As mensagens ERROR de acesso a dados e erro inesperado fazem parte da simulação. Mostre a contagem final da suíte.
-
-O retry com backoff serve para falhas transitórias em operações idempotentes. Para repetir uma criação, primeiro garanta idempotência. Envie Retry-After quando houver uma estimativa razoável de recuperação. O ID de correlação liga a resposta 500 ao log. Para testar a infraestrutura, repita com PostgreSQL e interrupção controlada da conexão.
+Os testes mostram o tratamento HTTP e a consistência dos dados nos pontos simulados. Eles usam H2 e não cobrem queda real do PostgreSQL nem falha no commit. As propostas de melhoria ficam para o slide de conclusão.
 -->
 
 ---
