@@ -141,7 +141,7 @@ As duas primeiras operações usam DataAccessResourceFailureException. A consult
 -->
 
 ---
-class: paper
+class: paper fault-detail
 ---
 
 # Falha no cancelamento · O horário segue ocupado
@@ -161,12 +161,16 @@ class: paper
   <div class="terminal-command"><code>mvn test -Dtest=FaultInjectionApiTest</code></div>
 </div>
 
+<div class="method improvements"><b>Melhorias:</b> retry com backoff em operações seguras e <code>Retry-After</code> no 503 · timeout e circuit breaker no acesso ao banco · ID de correlação no 500 · teste de queda real do PostgreSQL.</div>
+
 <div class="source">Os testes simulam falhas no Spring com H2. Queda do PostgreSQL e falha no commit ficam fora do experimento.</div>
 
 <!--
 Abra FaultInjectionApiTest.java e mostre doThrow, a consulta SQL do status e a asserção da disponibilidade. O cancelamento muda a entidade antes de chamar save; o teste verifica que a transação é revertida após a exceção.
 
-Rode mvn test -Dtest=FaultInjectionApiTest dentro de api. As mensagens ERROR de acesso a dados e erro inesperado fazem parte da simulação. Mostre a contagem final da suíte. Para testar falhas de infraestrutura, proponha repetir com PostgreSQL e interrupção controlada de conexão.
+Rode mvn test -Dtest=FaultInjectionApiTest dentro de api. As mensagens ERROR de acesso a dados e erro inesperado fazem parte da simulação. Mostre a contagem final da suíte.
+
+O retry com backoff serve para falhas transitórias em operações idempotentes. Para repetir uma criação, primeiro garanta idempotência. Envie Retry-After quando houver uma estimativa razoável de recuperação. O ID de correlação liga a resposta 500 ao log. Para testar a infraestrutura, repita com PostgreSQL e interrupção controlada da conexão.
 -->
 
 ---
@@ -199,7 +203,7 @@ Repita com VUS=30 sob as mesmas condições. Use uma instância de demonstraçã
 class: paper
 ---
 
-# Com 30 usuários, o p95 mais que dobrou
+# O triplo de usuários rendeu só 30% mais vazão
 
 <table class="data metrics">
   <thead><tr><th>Métrica</th><th>A · 10 VUs</th><th>B · 30 VUs</th><th>Variação</th></tr></thead>
@@ -211,7 +215,10 @@ class: paper
   </tbody>
 </table>
 
-<div class="method">A vazão cresceu 30% com o triplo de usuários. Espera por conexão e disputa por CPU são hipóteses para o aumento da latência.</div>
+<div class="method performance-improvements">
+  <p>Espera no pool de 10 conexões e disputa por CPU podem explicar a fila.</p>
+  <p><b>Melhorias:</b> testar um pool maior e medir com Actuator · usar cache no catálogo · rodar o k6 em outra máquina · aquecer a JVM antes de medir.</p>
+</div>
 
 <div class="source">Fontes · docs/desempenho.md e logs do k6 · somente requisições ao endpoint medido</div>
 
@@ -255,12 +262,12 @@ No terminal, na pasta api, rode mvn test. A suíte completa executa unitários, 
 class: paper
 ---
 
-# Conclusão · O que ainda precisa ser testado
+# Conclusão · Aprendizados, limitações e melhorias
 
 <div class="outcomes conclusion">
-  <p><b>Regras de agendamento</b><span>O BDD confirmou rejeição de conflitos e liberação após cancelar. Falta testar duas reservas simultâneas e avaliar uma restrição no PostgreSQL.</span></p>
-  <p><b>Falhas transacionais</b><span>As falhas simuladas preservaram o estado nas operações de escrita. O próximo teste pode interromper a conexão com o PostgreSQL.</span></p>
-  <p><b>Latência sob carga</b><span>O p95 passou de 23,46 para 51,53 ms. Medir espera no pool e CPU antes de alterar a configuração.</span></p>
+  <p><b>Aprendizados</b><span>O BDD aproximou os testes das regras de negócio. As falhas mostraram o valor das transações e do tratamento global de erros. A carga deu sinais de saturação.</span></p>
+  <p><b>Limitações</b><span>Reservas simultâneas ficaram fora da suíte. Os testes automatizados usaram H2, e o k6 rodou no mesmo notebook da API com 80 agendamentos.</span></p>
+  <p><b>Melhorias</b><span>Testar uma restrição de exclusão ou lock contra reservas simultâneas. Avaliar retry com backoff e circuit breaker. Medir o efeito do ajuste do pool e do cache do catálogo.</span></p>
 </div>
 
 <div class="source suite-summary">74 testes aprovados · 22 unitários, 38 de integração, 11 BDD e 3 de injeção de falhas</div>
@@ -268,7 +275,7 @@ class: paper
 <!--
 P2 · Conclusão (1 a 2 min).
 
-Mostre a execução completa com mvn test dentro de api e destaque o total no fim do terminal. Os unitários testam sobreposição, limites do expediente e regras do serviço de agendamento. A integração cobre o contrato HTTP de criação, consulta, cancelamento, disponibilidade e erros.
+Mostre o total da execução completa de mvn test. Ao fechar, cite um aprendizado de cada desafio: o Gherkin tornou explícita a regra de sobreposição, o rollback preservou a reserva no cancelamento com falha e o teste de carga mostrou uma vazão crescendo bem menos que o número de usuários. Dois níveis de carga indicam sinais de saturação, mas seriam necessários mais níveis para localizar o ponto.
 
 Feche mostrando onde reproduzir as execuções: README.md para os comandos, docs/ para a análise, docs/evidencias/ para os registros e performance/scripts/availability.js para a carga.
 -->
